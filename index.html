@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Puffin Post, a cosy multitasking endless runner through a Scottish seaside mail route."
+    />
+    <title>Puffin Post</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="post-app" aria-labelledby="game-title">
+      <section class="game-shell">
+        <header class="game-header">
+          <div class="title-block">
+            <p class="eyebrow">North Berwick mail runner</p>
+            <h1 id="game-title">Puffin Post</h1>
+          </div>
+
+          <div class="post-stats" aria-label="Current game status">
+            <div class="stat">
+              <span>Time</span>
+              <strong id="time-value">0:00</strong>
+            </div>
+            <div class="stat">
+              <span>Level</span>
+              <strong id="level-value">1</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="task-row" id="task-row" aria-label="Puffin Post postcard task stations"></section>
+
+        <section class="route-hud" aria-label="Route pressure and lives">
+          <div class="chaos" aria-label="Post office chaos">
+            <span>Post Office Chaos <strong id="chaos-value">0%</strong></span>
+            <div class="chaos-meter">
+              <span id="chaos-fill"></span>
+            </div>
+          </div>
+
+          <div class="life-hud" id="life-hud" aria-label="Route lives">
+            <span>Lives</span>
+            <div class="life-icons" aria-hidden="true">
+              <span class="life-icon" data-life="1"></span>
+              <span class="life-icon" data-life="2"></span>
+              <span class="life-icon" data-life="3"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-wrap" aria-label="Runner play area">
+          <div class="event-banner" id="event-banner" aria-live="polite" hidden>
+            <span id="event-icon" aria-hidden="true"></span>
+            <strong id="event-name"></strong>
+            <span id="event-text"></span>
+          </div>
+
+          <div class="level-banner" id="level-banner" aria-live="polite" hidden>
+            <span>Level up</span>
+            <strong id="level-banner-value">Level 2</strong>
+          </div>
+
+          <div class="powerup-badge" id="powerup-badge" aria-live="polite" hidden>
+            <span aria-hidden="true">🐟</span>
+            <strong>Fish boost</strong>
+            <span id="powerup-time">10s</span>
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="painted-sky clouds" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="painted-sky sea-spray" id="leaf-layer" aria-hidden="true"></div>
+            <div class="coastal-backdrop" aria-hidden="true">
+              <span class="sea-band sea-band-a"></span>
+              <span class="sea-band sea-band-b"></span>
+              <span class="bass-rock">
+                <span class="bass-shadow"></span>
+                <span class="bass-face"></span>
+                <span class="bass-top"></span>
+              </span>
+              <span class="distant-harbour"></span>
+              <span class="gull gull-a"></span>
+              <span class="gull gull-b"></span>
+              <span class="gull gull-c"></span>
+            </div>
+            <div class="coastal-post-office" aria-hidden="true">
+              <span class="post-hut"></span>
+              <span class="post-hut-roof"></span>
+              <span class="post-hut-door"></span>
+              <span class="post-window post-window-a"></span>
+              <span class="post-window post-window-b"></span>
+              <span class="red-postbox"></span>
+              <span class="pier-lamp pier-lamp-a"></span>
+              <span class="pier-lamp pier-lamp-b"></span>
+              <span class="parcel-crate"><span></span></span>
+              <span class="puffin-pal puffin-pal-a"></span>
+              <span class="puffin-pal puffin-pal-b"></span>
+              <span class="paper-plane paper-plane-a"></span>
+              <span class="paper-plane paper-plane-b"></span>
+            </div>
+            <div class="mail-details" aria-hidden="true">
+              <span class="shore-postbox"></span>
+              <span class="wooden-sign"></span>
+              <span class="seaweed seaweed-a"></span>
+              <span class="seaweed seaweed-b"></span>
+              <span class="pebble pebble-a"></span>
+              <span class="pebble pebble-b"></span>
+            </div>
+            <div class="platform-layer" id="platform-layer" aria-hidden="true"></div>
+            <div class="powerup-layer" id="powerup-layer" aria-hidden="true"></div>
+            <div class="obstacle-layer" id="obstacle-layer" aria-hidden="true"></div>
+            <div class="runner apprentice-puffin" id="runner" aria-hidden="true">
+              <span class="runner-shadow"></span>
+              <span class="puffin-wing puffin-wing-back"></span>
+              <span class="puffin-body"></span>
+              <span class="puffin-belly"></span>
+              <span class="puffin-head"></span>
+              <span class="puffin-face"></span>
+              <span class="puffin-eye"></span>
+              <span class="puffin-beak"></span>
+              <span class="puffin-cheek"></span>
+              <span class="runner-satchel"></span>
+              <span class="puffin-foot puffin-foot-a"></span>
+              <span class="puffin-foot puffin-foot-b"></span>
+            </div>
+            <div class="path">
+              <span class="path-line path-line-a"></span>
+              <span class="path-line path-line-b"></span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="control-bar">
+          <div class="action-buttons">
+            <button id="start-button" type="button" title="Start or restart">
+              <span>Start</span>
+            </button>
+            <button id="pause-button" type="button" title="Pause or resume" disabled>
+              <span>Pause</span>
+            </button>
+            <button id="restart-button" type="button" title="Restart">
+              <span>Restart</span>
+            </button>
+          </div>
+
+        </footer>
+      </section>
+
+      <section class="tutorial-overlay" id="tutorial-overlay" aria-modal="true" role="dialog">
+        <div class="tutorial-card">
+          <p class="eyebrow">Welcome postkeeper</p>
+          <h2>Run the coastal route and keep the post moving.</h2>
+          <ul>
+            <li>Jump with Space or Up. Duck with Down.</li>
+            <li>Use platforms, fish and puffin badges to survive longer.</li>
+            <li>Keep the three post tasks calm with 1, 2 and 3.</li>
+            <li>Coastal events briefly change priorities.</li>
+          </ul>
+          <button id="tutorial-button" type="button">
+            <span>Begin route</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="mobile-controls" id="mobile-controls" aria-label="Touch controls">
+        <div class="mobile-control-group mobile-control-group--movement" aria-label="Runner controls">
+          <button class="mobile-control mobile-control--jump" type="button" data-mobile-action="jump" aria-label="Jump">
+            <span class="mobile-control__icon" aria-hidden="true">▲</span>
+            <span class="mobile-control__label">Jump</span>
+          </button>
+          <button
+            class="mobile-control mobile-control--duck"
+            type="button"
+            data-mobile-action="duck"
+            aria-label="Duck"
+            aria-pressed="false"
+          >
+            <span class="mobile-control__icon" aria-hidden="true">▼</span>
+            <span class="mobile-control__label">Duck</span>
+          </button>
+        </div>
+
+        <div class="mobile-control-group mobile-control-group--tasks" aria-label="Post office task controls">
+          <button class="mobile-control mobile-control--task" type="button" data-mobile-task="1" aria-label="Accept New Mail">
+            <span class="mobile-control__number">1</span>
+            <span class="mobile-control__icon" aria-hidden="true">📬</span>
+            <span class="mobile-control__label">Mail</span>
+          </button>
+          <button class="mobile-control mobile-control--task" type="button" data-mobile-task="2" aria-label="Sort Parcels">
+            <span class="mobile-control__number">2</span>
+            <span class="mobile-control__icon" aria-hidden="true">📦</span>
+            <span class="mobile-control__label">Sort</span>
+          </button>
+          <button class="mobile-control mobile-control--task" type="button" data-mobile-task="3" aria-label="Dispatch Puffins">
+            <span class="mobile-control__number">3</span>
+            <span class="mobile-control__icon" aria-hidden="true">📮</span>
+            <span class="mobile-control__label">Send</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="game-over-overlay" id="game-over-overlay" aria-modal="true" role="dialog" hidden>
+        <div class="game-over-card">
+          <p class="eyebrow">Coastal route resting</p>
+          <h2>Route complete</h2>
+          <p id="game-over-reason"></p>
+          <div class="summary-grid">
+            <div>
+              <span>Time</span>
+              <strong id="final-time">0:00</strong>
+            </div>
+            <div>
+              <span>Level</span>
+              <strong id="final-level">1</strong>
+            </div>
+          </div>
+          <button id="play-again-button" type="button">
+            <span>Run again (Enter)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="completion-overlay" id="completion-overlay" aria-modal="true" role="dialog" hidden>
+        <div class="completion-puffins" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="completion-card">
+          <p class="eyebrow">Shift complete</p>
+          <h2>Well done, postkeeper.</h2>
+          <p>
+            You ran a successful shift at Puffin Post, kept the parcels sorted, the shelves tidy,
+            and every islander received their mail on time.
+          </p>
+          <div class="summary-grid">
+            <div>
+              <span>Time</span>
+              <strong id="completion-time">0:00</strong>
+            </div>
+            <div>
+              <span>Level</span>
+              <strong>10</strong>
+            </div>
+          </div>
+          <button id="completion-button" type="button">
+            <span>Run another shift (Enter)</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
